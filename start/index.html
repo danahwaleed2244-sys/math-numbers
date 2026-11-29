@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4B3BC4">
+<meta name="color-scheme" content="light">
+<title>رحلات الرياضيات — الصف الثالث المتوسط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#221C46;--muted:#625D80;--paper:#F6F4FF;--grid:#E4DFFA;--line:#E1DCF5;--ok:#12A06A;--okbg:#E1F7EE;--sun:#FFB020;--sunbg:#FFF5DC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Readex Pro',Tahoma,sans-serif;color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(var(--grid) 1.2px,transparent 1.2px);background-size:22px 22px;line-height:1.7;font-size:18px}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.head{text-align:center;margin:8px 0 18px}
+.head h1{font-family:'Baloo Bhaijaan 2','Readex Pro',sans-serif;font-size:34px;margin:0;color:#4B3BC4;line-height:1.3}
+.head .sub{color:var(--muted);font-size:16px}
+.note{background:var(--sunbg);border:2px solid #F7DC9A;border-radius:16px;padding:12px 16px;margin:0 0 18px;font-size:17px}
+.note b{color:#8a5a00}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.trip{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);
+  border-radius:20px;padding:16px 18px;box-shadow:0 6px 0 var(--c);border-bottom-color:var(--c);transition:transform .1s;min-height:112px}
+.trip:active{transform:translateY(3px);box-shadow:0 3px 0 var(--c)}
+.ic{font-size:40px;width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:18px;background:var(--bg)}
+.t{font-weight:700;font-size:20px;line-height:1.4}
+.s{font-size:15px;color:var(--muted)}
+.go{margin-inline-start:auto;flex:none;background:var(--c);color:#fff;font-weight:700;border-radius:12px;padding:8px 14px;font-size:16px}
+.trip.locked{background:#F3F2F7;border-color:#DDD;box-shadow:0 6px 0 #C9C7D3;cursor:not-allowed;color:#77738F}
+.trip.locked .ic{background:#E6E4EE;filter:grayscale(1)}
+.trip.locked .go{background:#A9A6B8}
+.how{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 18px;margin-top:20px;font-size:16.5px}
+.how h2{font-size:19px;margin:4px 0 6px}
+.how ol{margin:0;padding-inline-start:22px}
+.foot{text-align:center;color:var(--muted);font-size:13.5px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>🚀 رحلات الرياضيات</h1>
+    <div class="sub">الصف الثالث المتوسط — متوسطة السيل الصغير — أ/ لطفية الطلحي</div>
+  </div>
+
+  <div class="note" id="note"></div>
+
+  <div class="grid" id="trips"></div>
+
+  <div class="how">
+    <h2>📌 كيف أبدأ؟</h2>
+    <ol>
+      <li>اختاري رحلة واضغطي عليها.</li>
+      <li>سجّلي اسمك داخل الرحلة (كل رحلة لها تسجيل خاص بها).</li>
+      <li>أنهي جميع المراحل: القبلي ثم التدريب ثم البعدي.</li>
+      <li>افتحي «🏅 شهادتي» في آخر الخريطة، صوّريها وأرسليها لمعلمتك.</li>
+    </ol>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+/* ====== إعدادات الصفحة (عدّليها هنا فقط) ====== */
+const VERSION = '1.0', VERSION_DATE = '2026-11-29';
+const PHASE1_END = '2026-12-12';          // آخر يوم للرحلات الثلاث (حتى نهاية اليوم بتوقيت الرياض)
+const BASE = 'https://danahwaleed2244-sys.github.io/';
+const TRIPS = [
+  {repo:'math-numbers',    icon:'🔢', title:'الأعداد والعمليات عليها', c:'#4B3BC4', bg:'#EEEBFF'},
+  {repo:'math-geometry',   icon:'📐', title:'القياس والهندسة',          c:'#1D4ED8', bg:'#E3ECFF'},
+  {repo:'math-statistics', icon:'📊', title:'الإحصاء والاحتمالات',      c:'#C2410C', bg:'#FFEDE3'},
+  {repo:'math-algebra',    icon:'🧮', title:'الجبر والدوال',            c:'#0F766E', bg:'#DDF5F1', opens:'2026-12-13'}
+];
+
+/* ====== لا تحتاجين تعديل ما تحت هذا السطر ====== */
+const AR = '٠١٢٣٤٥٦٧٨٩', toAr = n => String(n).replace(/\d/g, d => AR[d]);
+const at = d => new Date(d + 'T00:00:00+03:00');           // منتصف ليل الرياض
+const DAY = 864e5;
+const hijri = d => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric'}).format(at(d)) } catch(e) { return '' } };
+const greg  = d => { try { return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab', {weekday:'long', day:'numeric', month:'long'}).format(at(d)) } catch(e) { return d } };
+const daysLeft = d => Math.ceil((at(d) - Date.now()) / DAY);
+
+function render(){
+  const left = Math.ceil((at(PHASE1_END) - Date.now()) / DAY) + 1;   // يشمل اليوم الأخير كاملًا
+  document.getElementById('note').innerHTML = left > 0
+    ? `⏰ أنهي <b>الرحلات الثلاث الأولى</b> قبل نهاية يوم <b>${greg(PHASE1_END)}</b> (${hijri(PHASE1_END)}) — باقي <b>${toAr(left)}</b> ${left <= 10 ? 'أيام' : 'يومًا'}. وعليها درجة المهام الأدائية 💪`
+    : `⏰ انتهت مهلة الرحلات الثلاث الأولى. ${TRIPS.some(t => t.opens && daysLeft(t.opens) <= 0) ? 'رحلة الجبر والدوال مفتوحة الآن 🎉' : ''}`;
+
+  document.getElementById('trips').innerHTML = TRIPS.map(t => {
+    const lockDays = t.opens ? daysLeft(t.opens) : 0;
+    const locked = lockDays > 0;
+    const sub = locked
+      ? `🔒 تُفتح ${greg(t.opens)} — بعد ${toAr(lockDays)} ${lockDays <= 10 ? 'أيام' : 'يومًا'}`
+      : 'اضغطي للدخول';
+    const inner = `<span class="ic">${t.icon}</span><span><span class="t">رحلة ${t.title}</span><br><span class="s">${sub}</span></span><span class="go">${locked ? '🔒' : 'ادخلي ←'}</span>`;
+    return locked
+      ? `<div class="trip locked" style="--c:${t.c};--bg:${t.bg}" role="button" aria-disabled="true" onclick="alert('رحلة ${t.title} تُفتح ${greg(t.opens)} إن شاء الله 🌟')">${inner}</div>`
+      : `<a class="trip" style="--c:${t.c};--bg:${t.bg}" href="${BASE}${t.repo}/">${inner}</a>`;
+  }).join('');
+
+  document.getElementById('foot').innerHTML = `النسخة ${toAr(VERSION)} — ${hijri(VERSION_DATE)} / ${toAr(VERSION_DATE.split('-').reverse().join('/'))}م`;
+}
+render();
+setInterval(render, 60 * 1000);   // يتحدّث القفل والعدّاد وحده لو بقيت الصفحة مفتوحة
+</script>
+</body>
+</html>
